@@ -47,7 +47,7 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "name": "yarn-cli-auto-completions",
-  "packageManager": "yarn@4.14.1",
+  "packageManager": "yarn@4.19.0",
   "publishConfig": {
     "provenance": true
   },
