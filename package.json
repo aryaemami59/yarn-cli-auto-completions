@@ -59,7 +59,7 @@
   "repository": {
     "directory": ".",
     "type": "git",
-    "url": "https://github.com/aryaemami59/yarn-cli-auto-completions.git"
+    "url": "git+https://github.com/aryaemami59/yarn-cli-auto-completions.git"
   },
   "scripts": {
     "build": "node src/index.ts",
