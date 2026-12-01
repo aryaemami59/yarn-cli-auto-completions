@@ -30,13 +30,15 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ## Available Scripts
 
-| Script                  | Description                  |
-| ----------------------- | ---------------------------- |
-| **`yarn lint`**         | Run ESLint                   |
-| **`yarn lint-fix`**     | Run ESLint with auto-fix     |
-| **`yarn format`**       | Format code with Prettier    |
-| **`yarn format-check`** | Check code formatting        |
-| **`yarn typecheck`**    | Run TypeScript type checking |
+| Script                  | Description                               |
+| ----------------------- | ----------------------------------------- |
+| **`yarn build`**        | Generate `dist/completions-for-yarn.bash` |
+| **`yarn clean`**        | Delete the `dist` directory               |
+| **`yarn lint`**         | Run ESLint                                |
+| **`yarn lint-fix`**     | Run ESLint with auto-fix                  |
+| **`yarn format`**       | Format code with Prettier                 |
+| **`yarn format-check`** | Check code formatting                     |
+| **`yarn typecheck`**    | Run TypeScript type checking              |
 
 ## Development Workflow
 
@@ -48,12 +50,14 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 2. Make your changes.
 
-3. Verify your changes pass all checks:
+3. Verify your changes pass the same checks as CI:
 
    ```bash
-   yarn typecheck
-   yarn lint
+   yarn dedupe --check --strategy highest
    yarn format-check
+   yarn lint
+   yarn typecheck
+   yarn build
    ```
 
 4. Commit your changes and push to your fork.
@@ -63,21 +67,21 @@ Thank you for your interest in contributing! This guide will help you get starte
 ## Pull Requests
 
 - Keep PRs focused on a single change.
-- Fill out the [pull request template](PULL_REQUEST_TEMPLATE/pull_request_template.md) when submitting.
+- Fill out the pull request template that pre-fills the description.
 - Link any related issues (e.g. `Fixes #123`).
 - Make sure all checks pass before requesting review.
 
 ## Reporting Bugs
 
-Use the [bug report template](ISSUE_TEMPLATE/bug_report.md) to file an issue. Include clear reproduction steps and your environment details (OS, Node.js version, etc.).
+Open a new issue from the **Issues** tab and choose the bug report template. Include clear reproduction steps and your environment details (OS, Node.js version, etc.).
 
 ## Requesting Features
 
-Use the [feature request template](ISSUE_TEMPLATE/feature_request.md) to propose new functionality. Describe the problem you're trying to solve and your suggested solution.
+Open a new issue from the **Issues** tab and choose the feature request template to propose new functionality. Describe the problem you're trying to solve and your suggested solution.
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+This project follows the [Contributor Covenant Code of Conduct](https://github.com/aryaemami59/.github/blob/main/.github/CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
 ## License
 
