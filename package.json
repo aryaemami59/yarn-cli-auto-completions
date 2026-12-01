@@ -14,15 +14,20 @@
     "@aryaemami59/tsconfig": "^0.0.8",
     "@aryaemami59/vitest-config": "^0.0.8",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^25.6.0",
-    "@yarnpkg/cli": "^4.14.1",
-    "eslint": "^10.2.1",
-    "prettier": "^3.8.3",
-    "rimraf": "^6.1.3",
-    "tsx": "^4.21.0",
+    "@types/node": "^26.6.11",
+    "@yarnpkg/cli": "^4.19.0",
+    "@yarnpkg/core": "^4.9.3",
+    "@yarnpkg/fslib": "^3.1.5",
+    "@yarnpkg/plugin-typescript": "^4.1.4",
+    "@yarnpkg/shell": "^4.1.4",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
+    "tsdown": "^0.23.7",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vite": "^8.0.9",
-    "vitest": "^4.1.4"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.0.0"
