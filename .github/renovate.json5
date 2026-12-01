@@ -1,0 +1,50 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    // Commit subjects like `chore(deps): ...`, matching this repository's
+    // `chore:` history.
+    ':semanticCommits',
+    // Keep GitHub Actions pinned to commit SHAs with a `# vX.Y.Z` comment.
+    'helpers:pinGitHubActionDigests',
+    'schedule:weekly',
+  ],
+  // Raise the ranges in `package.json` along with the lockfile, so the
+  // manifest always shows the versions actually in use.
+  rangeStrategy: 'bump',
+  lockFileMaintenance: {
+    enabled: true,
+  },
+  packageRules: [
+    {
+      // The `@yarnpkg/*` packages are released together from the Yarn
+      // monorepo and depend on each other's exact versions.
+      groupName: 'Yarn packages',
+      matchPackageNames: ['@yarnpkg/*'],
+    },
+    {
+      // Shared configs from the same monorepo, released together.
+      groupName: '@aryaemami59 configs',
+      matchPackageNames: ['@aryaemami59/*'],
+    },
+    {
+      // `typescript-eslint` requires `typescript` `>=6.0.0 <6.1.0` and throws
+      // "typescript-eslint does not support TS 7.0" at load time, which
+      // breaks `yarn lint`. Lift this once `typescript-eslint` supports 7.
+      matchPackageNames: ['typescript'],
+      allowedVersions: '<7',
+    },
+    {
+      // Every dependency here is a devDependency, and CI runs lint, format,
+      // typecheck and build, so non-major updates are safe to automerge.
+      matchDepTypes: ['devDependencies'],
+      matchUpdateTypes: ['minor', 'patch'],
+      automerge: true,
+    },
+    {
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pinDigest'],
+      automerge: true,
+    },
+  ],
+}
